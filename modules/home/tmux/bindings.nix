@@ -1,15 +1,9 @@
-# Single source of truth for tmux keybindings and the tmux-which-key menu.
-#
-# The which-key menu tree below is the only definition: entries that carry a
-# `bind` also generate the `bind` lines for both tmux configs (home-manager and
-# /etc/tmux.conf), grouped by menu section. modules/home/tmux consumes the
-# rendered bind lines and the menu, modules/nixos/tmux.nix only the bind lines.
-# The NixOS and home-manager module systems evaluate independently, so each
-# sees its own copy of these identical, read-only values.
+# The personal profile's menu tree also generates its direct bindings.
+# The NixOS fallback deliberately doesn't load these shortcuts.
 #
 # Entry constructors (in-menu key, label, action — `bound` prefixes the global
 # key, which may be a single key or a list of keys):
-#   (bound "C-a" "a" "Last window" "last-window")     menu entry + global bind
+#   (bound "C-a" "a" "Last window" "last-window")     menu entry + prefix bind
 #   (rootBound "M-h" "h" "Previous" "previous-window")    prefix-less (bind -n)
 #   (stock "z" "Zoom" "resizep -Z")        stock tmux binding, label shows "(z)"
 #   (item "C" "New here" "neww ...")       menu-only entry, no key in the label
@@ -17,9 +11,9 @@
 #   (submenu "w" "+Windows" [ ... ])       nested menu
 #   sep                                    separator line
 # Append `// { ... }` for the rare extras: `transient`, `comment` (emitted above
-# the bind line), `defaultKey` (label override for stock entries), `macro`.
+# the bind line) and `defaultKey` (label override for stock entries).
 # Bindings that should not appear in the menu live in `extraBindings`.
-{ lib, ... }:
+{ config, lib, ... }:
 let
   inherit (lib)
     concatLists
@@ -55,9 +49,9 @@ let
   splitH = "split-window -h -c \"#{pane_current_path}\"";
   splitV = "split-window -v -c \"#{pane_current_path}\"";
 
-  # The menu tree, and with it every keybinding. `reloadConfig` is the path the
-  # reload binding sources, which differs between home-manager and NixOS.
-  mkMenu = reloadConfig: [
+  reloadConfig = builtins.toJSON "${config.xdg.configHome}/tmux/tmux.conf";
+
+  menu = [
     (bound ":" ":" "Run command" "command-prompt")
     (bound "C-a" "a" "Last window" "last-window")
     (bound ";" ";" "Last pane" "last-pane")
@@ -66,11 +60,11 @@ let
     sep
     (submenu "w" "+Windows" [
       (bound "c" "c" "New" "new-window")
-      (item "C" "New here" "neww -c #{pane_current_path}")
+      (item "C" "New here" ''new-window -c "#{pane_current_path}"'')
       (
         rootBound "M-h" "h" "Previous" "previous-window"
         // {
-          comment = "Alt+h/l for prefix-less window navigation (Ctrl+hjkl is panes via vim-tmux-navigator)";
+          comment = "Alt+h/l for prefix-less window navigation; leave Ctrl keys to applications";
         }
       )
       (rootBound "M-l" "l" "Next" "next-window")
@@ -121,12 +115,13 @@ let
       (stock "m" "Mark" "selectp -m")
       (stock "M" "Unmark" "selectp -M")
       (item "C" "Capture" "capture-pane")
-      (item "R" "Respawn" null // { macro = "restart-pane"; })
+      (item "R" "Respawn" ''respawn-pane -k -c "#{pane_current_path}"'')
       (stock "x" "Kill" ''confirm -p "Kill pane #P? (y/n)" killp'')
     ])
     sep
     (submenu "s" "+Sessions" [
-      (stock "s" "Choose" "choose-tree -Zs")
+      # The direct prefix+s shortcut is owned by the sesh integration.
+      (item "s" "Choose tmux session" "choose-tree -Zs")
       (item "N" "New" "new")
       (stock "$" "Rename" ''command-prompt -I "#S" "rename-session -- \"%%\""'')
       (stock "d" "Detach" "detach")
@@ -153,9 +148,6 @@ let
       command = "send-prefix";
     }
   ];
-
-  homeMenu = mkMenu "~/.config/tmux/tmux.conf";
-  nixosMenu = mkMenu "/etc/tmux.conf";
 
   duplicates =
     list:
@@ -257,9 +249,8 @@ let
     else
       {
         name = label e;
-        inherit (e) key;
+        inherit (e) key command;
       }
-      // (if e ? macro then { inherit (e) macro; } else { inherit (e) command; })
       // optionalAttrs (e.transient or false) { transient = true; };
 
   mkMenuItems =
@@ -284,39 +275,18 @@ let
       x = "R";
       y = "P";
     };
-    custom_variables = [
-      {
-        name = "log_info";
-        value = "#[fg=green,italics] [info]#[default]#[italics]";
-      }
-    ];
-    macros = [
-      {
-        name = "restart-pane";
-        commands = [
-          "display \"#{log_info} Restarting pane\""
-          "respawnp -k -c #{pane_current_path}"
-        ];
-      }
-    ];
-    items = mkMenuItems homeMenu;
+    custom_variables = [ ];
+    macros = [ ];
+    items = mkMenuItems menu;
   };
 in
 {
   options.local.tmux = {
-    bindLines = {
-      home = mkOption {
-        type = types.lines;
-        readOnly = true;
-        default = renderBindLines homeMenu;
-        description = "Rendered tmux bind lines for the home-manager config.";
-      };
-      nixos = mkOption {
-        type = types.lines;
-        readOnly = true;
-        default = renderBindLines nixosMenu;
-        description = "Rendered tmux bind lines for the NixOS (/etc/tmux.conf) config.";
-      };
+    bindLines = mkOption {
+      type = types.lines;
+      readOnly = true;
+      default = renderBindLines menu;
+      description = "Direct tmux bindings derived from the personal profile's menu tree.";
     };
     whichKeyMenu = mkOption {
       type = types.attrs;

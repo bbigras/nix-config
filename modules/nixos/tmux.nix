@@ -1,62 +1,12 @@
-# System-level tmux configuration - NixOS only
+# System fallback for users without the Home Manager profile.
 {
-  config,
-  flake,
-  pkgs,
-  ...
-}:
-let
-  inherit (flake) self;
-in
-{
-  imports = [ self.nixosModules.tmux-bindings ];
+  imports = [ ../shared/tmux-defaults.nix ];
 
   programs.tmux = {
     enable = true;
-    aggressiveResize = true;
-    clock24 = true;
-    escapeTime = 0;
-    historyLimit = 30000;
-    # Use idempotent new-session to avoid creating duplicate sessions when both
-    # NixOS and home-manager configs are loaded. The -A flag attaches if the
-    # session exists, otherwise creates it.
-    newSession = false;
-    extraConfigBeforePlugins = ''
-      new-session -A -s 0
-    '';
-    #secureSocket = false;
-    plugins = with pkgs.tmuxPlugins; [
-      #vim-tmux-navigator
-    ];
-    #shortcut = "a";
-    #keyMode = "vi";
-    terminal = "tmux-256color";
+    # Only the system config owns session startup; prefix+R reloads the personal profile.
+    newSession = true;
     extraConfig = ''
-      # update the env when attaching to an existing session
-      #set -g update-environment -r
-
-      set -g set-clipboard on
-      set -ag terminal-overrides ",alacritty*:Tc,foot*:Tc,xterm*:Tc"
-
-      set -as terminal-features ",alacritty*:RGB,foot*:RGB,xterm*:RGB"
-      set -as terminal-features ",alacritty*:hyperlinks,foot*:hyperlinks,xterm*:hyperlinks"
-      set -as terminal-features ",alacritty*:usstyle,foot*:usstyle,xterm*:usstyle"
-      set -as terminal-features ",alacritty*:extkeys,foot*:extkeys,xterm*:extkeys"
-      set -as terminal-features ",alacritty*:clipboard,foot*:clipboard,xterm*:clipboard"
-
-      # recommended by vim.health
-      set-option -g focus-events on
-
-      # automatically renumber windows
-      set -g renumber-windows on
-
-      ${config.local.tmux.bindLines.nixos}
-
-      set -g base-index 0
-      set-window-option -g automatic-rename
-      setw -g monitor-activity on
-      set -g visual-activity off
-
       set -g status-right '%a | %Y-%m-%d | %H:%M'
     '';
   };
