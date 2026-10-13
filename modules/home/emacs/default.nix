@@ -598,6 +598,18 @@ in
           };
         };
 
+        majutsu-forge = {
+          enable = true;
+          package = _epkgs: pkgs.emacs.pkgs.majutsu;
+          config = ''
+            (majutsu-forge-mode 1)
+          '';
+          extraPackages = with pkgs; [
+            # gh
+            git
+          ];
+        };
+
         # combobulate = {
         #   enable = true;
         #   package = _epkgs: pkgs.emacsPackages.combobulate;

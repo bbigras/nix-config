@@ -81,8 +81,15 @@ in
               pname = "majutsu";
               version = "git";
               src = inputs.majutsu;
+              # Keep this in sync with majutsu.el's Package-Requires; trivialBuild
+              # needs dependencies available while byte-compiling all source files.
               packageRequires = [
+                super.emacs.pkgs.compat
+                super.emacs.pkgs.consult
+                super.emacs.pkgs.forge
                 super.emacs.pkgs.magit
+                super.emacs.pkgs.plz
+                super.emacs.pkgs.transient
               ];
             };
           };
