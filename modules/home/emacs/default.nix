@@ -556,6 +556,34 @@ in
           '';
         };
 
+        excali = {
+          enable = true;
+          package = _epkgs: pkgs.emacs.pkgs.excali-mode;
+          defer = true;
+          command = [
+            "excali-open"
+            "excali-new"
+          ];
+        };
+
+        excali-board = {
+          enable = true;
+          package = _epkgs: pkgs.emacs.pkgs.excali-mode;
+          command = [
+            "excali-board-new"
+            "excali-board-open"
+            "excali-board-add-heading"
+            "excali-board-from-scene"
+            "excali-board-return"
+          ];
+          init = ''
+            (setq excali-board-vaults
+                  '(("Personal" . "~/Documents/notes/")
+                    ("Work" . "~/Documents/work/")
+                    ("Research" . "~/Documents/research/")))
+          '';
+        };
+
         just-ts-mode.enable = true;
 
         git-modes.enable = true;

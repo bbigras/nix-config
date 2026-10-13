@@ -53,6 +53,32 @@ in
               version = "git";
               src = inputs.treesit-sexp;
             };
+            # excali-mode builds a native module, so it must use the same Emacs
+            # variant as the one that will load it.
+            excali-mode = (super.emacsPackagesFor _self.emacs-git-pgtk).trivialBuild {
+              pname = "excali-mode";
+              version = "git";
+              src = inputs.excali-mode;
+              buildInputs = with super.pkgs; [
+                cairo
+                pango
+              ];
+              nativeBuildInputs = with super.pkgs; [
+                pkg-config
+              ];
+              preBuild = ''
+                make module
+              '';
+              installPhase = ''
+                runHook preInstall
+
+                LISPDIR=$out/share/emacs/site-lisp
+                install -d "$LISPDIR"
+                install *.el *.elc excali-module.* "$LISPDIR"
+
+                runHook postInstall
+              '';
+            };
             majutsu = super.emacs.pkgs.trivialBuild {
               pname = "majutsu";
               version = "git";

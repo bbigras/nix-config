@@ -224,6 +224,22 @@
         "type": "github"
       }
     },
+    "excali-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794465046,
+        "narHash": "sha256-OVwQEqeCwLXmAFZ1yMPtaCAPeUvmcSAQOA9ys5Z9TX0=",
+        "owner": "yibie",
+        "repo": "excali-mode",
+        "rev": "76266dccf42a9713c1e903ec277e4b66cde40a9f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yibie",
+        "repo": "excali-mode",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -690,6 +706,7 @@
         "eglot-multi-preset": "eglot-multi-preset",
         "eglot-x": "eglot-x",
         "emacs-overlay": "emacs-overlay",
+        "excali-mode": "excali-mode",
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "git-hooks": "git-hooks",

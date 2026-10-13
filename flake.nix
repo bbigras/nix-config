@@ -198,6 +198,10 @@
       url = "github:chiply/space-tree";
       flake = false;
     };
+    excali-mode = {
+      url = "github:yibie/excali-mode";
+      flake = false;
+    };
   };
 
   outputs =
