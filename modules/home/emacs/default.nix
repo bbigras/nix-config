@@ -2052,6 +2052,6 @@ in
     };
   }
   // lib.optionalAttrs (osConfig.services.displayManager.sddm.wayland.enable or false) {
-    package = pkgs.emacs-unstable-pgtk;
+    package = pkgs.emacs-git-pgtk;
   };
 }
