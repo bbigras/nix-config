@@ -561,7 +561,7 @@ in
         git-modes.enable = true;
 
         majutsu = {
-          enable = false;
+          enable = true;
           package = _epkgs: pkgs.emacs.pkgs.majutsu;
           bind = {
             "C-x v s" = "majutsu";
