@@ -1952,13 +1952,8 @@ in
 
         flycheck = {
           enable = true;
-          hook = [
-            "(after-init-hook . global-flycheck-annotate-mode)"
-          ];
-          custom = {
-
-          };
           config = ''
+            ;; Keep diagnostics available without printing their full messages inline.
             (global-flycheck-eglot-mode 1)
           '';
         };
