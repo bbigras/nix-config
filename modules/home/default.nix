@@ -390,6 +390,7 @@ in
         quit-if-one-screen = true;
       };
     };
+    pet.enable = true;
     navi.enable = true;
     pay-respects.enable = true;
     pi-coding-agent = {
