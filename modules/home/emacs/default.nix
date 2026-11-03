@@ -926,10 +926,12 @@ in
         # # Save and restore frames and windows with their buffers in Emacs
         # burly.enable = true;
 
-        # autorevert = {
-        #   enable = true;
-        #   command = [ "auto-revert-mode" ];
-        # };
+        autorevert = {
+          enable = true;
+          config = ''
+            (global-auto-revert-mode 1)
+          '';
+        };
 
         # dogears = {
         #   enable = true;
