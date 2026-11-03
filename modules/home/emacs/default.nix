@@ -1009,6 +1009,11 @@ in
         #   '';
         # };
 
+        # to use jj with doom-modeline
+        vc-jj = {
+          enable = config.programs.jujutsu.enable;
+        };
+
         doom-modeline = {
           enable = true;
           hook = [ "(after-init . doom-modeline-mode)" ];
