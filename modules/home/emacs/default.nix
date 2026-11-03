@@ -449,7 +449,6 @@ in
               "M-j" = "org-agenda-clock-goto";
               "J" = "bookmark-jump";
             };
-            org-mode-map."M-m" = "casual-org-tmenu";
             org-table-fedit-map."M-m" = "casual-org-table-fedit-tmenu";
             reb-lisp-mode-map."C-o" = "casual-re-builder-tmenu";
             reb-mode-map."C-o" = "casual-re-builder-tmenu";
