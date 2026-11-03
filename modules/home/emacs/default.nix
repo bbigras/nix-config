@@ -595,6 +595,10 @@ in
             "C-x v d" = "majutsu-diff-dwim";
             "C-x v n" = "majutsu-new-dwim";
           };
+          config = ''
+            (setq majutsu-confirm-critical-actions t)
+            (setq majutsu-diff-refine-hunk t)
+          '';
         };
 
         majutsu-forge = {
