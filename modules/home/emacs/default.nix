@@ -612,6 +612,11 @@ in
 
         git-modes.enable = true;
 
+        wizard = {
+          enable = true;
+          package = _epkgs: pkgs.emacs.pkgs.wizard;
+        };
+
         majutsu = {
           enable = true;
           package = _epkgs: pkgs.emacs.pkgs.majutsu;

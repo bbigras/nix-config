@@ -92,6 +92,11 @@ in
                 super.emacs.pkgs.transient
               ];
             };
+            wizard = super.emacs.pkgs.trivialBuild {
+              pname = "wizard";
+              version = "git";
+              src = inputs.wizard_el;
+            };
           };
         })
       ]

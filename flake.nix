@@ -209,6 +209,10 @@
       url = "github:yibie/excali-mode";
       flake = false;
     };
+    wizard_el = {
+      url = "github:jamescherti/wizard.el";
+      flake = false;
+    };
   };
 
   outputs =

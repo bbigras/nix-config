@@ -918,7 +918,8 @@
         "space-tree": "space-tree",
         "systems": "systems_2",
         "treefmt-nix": "treefmt-nix",
-        "treesit-sexp": "treesit-sexp"
+        "treesit-sexp": "treesit-sexp",
+        "wizard_el": "wizard_el"
       }
     },
     "rust-overlay": {
@@ -1083,6 +1084,22 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "wizard_el": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794323418,
+        "narHash": "sha256-jiAw6LSOarQQ3I63jnH6w+76PPlC/Mb/PHnT2LyhEHY=",
+        "owner": "jamescherti",
+        "repo": "wizard.el",
+        "rev": "6bcc95525988e1775223091deb31ecec705407de",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jamescherti",
+        "repo": "wizard.el",
         "type": "github"
       }
     }
