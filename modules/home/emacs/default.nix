@@ -602,7 +602,7 @@ in
           enable = true;
           package = _epkgs: pkgs.emacs.pkgs.majutsu;
           config = ''
-            (majutsu-forge-mode 1)
+            (add-to-list 'exec-path "${lib.makeBinPath [ pkgs.git ]}")
           '';
           extraPackages = with pkgs; [
             # gh
