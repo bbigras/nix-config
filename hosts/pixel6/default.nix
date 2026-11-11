@@ -1,0 +1,159 @@
+{ pkgs, ... }:
+{
+  # Android assigns these IDs to the app. Verify with `id` after reinstalling it.
+  user = {
+    uid = 10591;
+    gid = 10591;
+    shell = "${pkgs.zsh}/bin/zsh";
+  };
+
+  nix.extraOptions = ''
+    experimental-features = nix-command flakes
+  '';
+  environment.packages = with pkgs; [
+    vim
+    diffutils
+    findutils
+    tzdata
+    hostname
+    man
+    gawk
+    gnugrep
+    gnupg
+    gnused
+    gnutar
+    bzip2
+    gzip
+    xz
+    zip
+    unzip
+    dnsutils
+    which
+  ];
+  environment.etcBackupExtension = ".bak";
+  environment.motd = null;
+  environment.etc."tmp-sshd".text = ''
+    HostKey /data/data/com.termux.nix/files/home/ssh_host_ed25519_key
+    Port 8022
+  '';
+
+  android-integration = {
+    am.enable = true;
+    termux-open.enable = true;
+    termux-open-url.enable = true;
+    termux-setup-storage.enable = true;
+    xdg-open.enable = true;
+  };
+
+  terminal = {
+    font = "${pkgs.nerd-fonts.iosevka}/share/fonts/truetype/NerdFonts/IosevkaNerdFontMono-Regular.ttf";
+    colors = {
+      background = "#1e1e2e";
+      foreground = "#cdd6f4";
+      color0 = "#45475a";
+      color8 = "#585b70";
+      color1 = "#f38ba8";
+      color9 = "#f38ba8";
+      color2 = "#a6e3a1";
+      color10 = "#a6e3a1";
+      color3 = "#f9e2af";
+      color11 = "#f9e2af";
+      color4 = "#89b4fa";
+      color12 = "#89b4fa";
+      color5 = "#f5c2e7";
+      color13 = "#f5c2e7";
+      color6 = "#94e2d5";
+      color14 = "#94e2d5";
+      color7 = "#bac2de";
+      color15 = "#a6adc8";
+    };
+  };
+
+  time.timeZone = "America/Montreal";
+  system.stateVersion = "20.09";
+  home-manager.useGlobalPkgs = true;
+  home-manager.config = { pkgs, ... }: {
+    imports = [ ../../modules/home/zsh.nix ];
+    home.stateVersion = "20.09";
+    home.language.base = "fr_CA.UTF-8";
+    programs = {
+      atuin = {
+        enable = true;
+        settings.auto_sync = true;
+      };
+      bat.enable = true;
+      carapace.enable = true;
+      direnv = {
+        enable = true;
+        silent = true;
+        nix-direnv.enable = true;
+      };
+      eza.enable = true;
+      fzf = {
+        enable = true;
+        defaultCommand = "fd --type f";
+        historyWidget.zsh.command = "";
+      };
+      git = {
+        enable = true;
+        settings.user = {
+          name = "Bruno Bigras";
+          email = "bigras.bruno@gmail.com";
+        };
+      };
+      tmux.enable = true;
+      yazi.enable = true;
+      jq.enable = true;
+      htop.enable = true;
+      ripgrep.enable = true;
+      pay-respects.enable = true;
+      ssh = {
+        enable = true;
+        enableDefaultConfig = false;
+        settings."*" = {
+          ControlMaster = "auto";
+          ControlPersist = "10m";
+          HashKnownHosts = true;
+          AddKeysToAgent = "confirm";
+        };
+      };
+      starship.enable = true;
+      tealdeer.enable = true;
+      zoxide.enable = true;
+    };
+    home.packages = with pkgs; [
+      libqalculate
+      cachix
+      croc
+      sendme
+      dumbpipe
+      doggo
+      fd
+      hyperfine
+      just
+      mosh
+      pwgen
+      xh
+      openssh
+      prettyping
+      kubernetes-helm
+      k9s
+      kubie
+      kubectl
+      kubectx
+      kubelogin-oidc
+      git-annex
+      devpod
+      natscli
+      viddy
+      zrok
+      restic
+      incus.client
+      glasskube
+      talosctl
+      nix-output-monitor
+      attic-client
+      git-remote-gcrypt
+    ];
+  };
+}

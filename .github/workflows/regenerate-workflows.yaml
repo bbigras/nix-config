@@ -19,12 +19,12 @@ jobs:
     - uses: Mic92/hestia@dfed9ced335d28978ba74e513939a10db1f71025
       with:
         upstream-cache-filter: true
-        upstream-cache-key-names: cache.nixos.org-1 nix-community.cachix.org-1 noctalia.cachix.org-1
-          niri.cachix.org-1 bbigras-nix-config.cachix.org-1
+        upstream-cache-key-names: cache.nixos.org-1 nix-community.cachix.org-1 nix-on-droid.cachix.org-1
+          noctalia.cachix.org-1 niri.cachix.org-1 bbigras-nix-config.cachix.org-1
     - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d
       with:
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-        extraPullNames: nix-community,noctalia,niri
+        extraPullNames: nix-community,nix-on-droid,noctalia,niri
         name: bbigras-nix-config
     - if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'renovate/nousresearch-hermes-agent-')
       name: Update Hermes lock file

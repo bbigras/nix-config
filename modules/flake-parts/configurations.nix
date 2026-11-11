@@ -2,6 +2,7 @@
 # Uses mkLinuxSystem/mkMacosSystem/mkHomeConfiguration for standardized setup
 {
   self,
+  inputs,
   ...
 }:
 let
@@ -17,6 +18,11 @@ in
       desktop = mkNixos (self + "/configurations/nixos/desktop");
       laptop = mkNixos (self + "/configurations/nixos/laptop");
       work = mkNixos (self + "/configurations/nixos/work");
+    };
+
+    nixOnDroidConfigurations.pixel6 = inputs.nix-on-droid.lib.nixOnDroidConfiguration {
+      pkgs = import inputs.nixpkgs { system = "aarch64-linux"; };
+      modules = [ (self + "/hosts/pixel6/default.nix") ];
     };
 
     homeConfigurations = {

@@ -27,6 +27,8 @@ let
       attr =
         if kind == "nixos" then
           "nixosConfigurations.${name}.config.system.build.toplevel"
+        else if kind == "droid" then
+          "nixOnDroidConfigurations.${name}.activationPackage"
         else
           "homeConfigurations.${name}.activationPackage";
     };
@@ -37,6 +39,10 @@ let
   );
   homeHosts = lib.filter (h: h != { }) (
     lib.mapAttrsToList (mkHostInfo "home") (self.homeConfigurations or { })
+  );
+
+  droidHosts = lib.filter (h: h != { }) (
+    lib.mapAttrsToList (mkHostInfo "droid") (self.nixOnDroidConfigurations or { })
   );
 
   # GitHub Actions references - all versions consolidated here for Renovate
@@ -77,7 +83,7 @@ let
       uses = actions.hestia;
       "with" = {
         upstream-cache-filter = true;
-        upstream-cache-key-names = "cache.nixos.org-1 nix-community.cachix.org-1 noctalia.cachix.org-1 niri.cachix.org-1 bbigras-nix-config.cachix.org-1";
+        upstream-cache-key-names = "cache.nixos.org-1 nix-community.cachix.org-1 nix-on-droid.cachix.org-1 noctalia.cachix.org-1 niri.cachix.org-1 bbigras-nix-config.cachix.org-1";
       };
     };
 
@@ -86,13 +92,13 @@ let
       "with" = {
         name = "bbigras-nix-config";
         authToken = "\${{ secrets.CACHIX_AUTH_TOKEN }}";
-        extraPullNames = "nix-community,noctalia,niri";
+        extraPullNames = "nix-community,nix-on-droid,noctalia,niri";
       };
     };
 
     nix-fast-build = flakeAttr: {
       name = "nix-fast-build";
-      run = "nix run '${flakeRef}#nix-fast-build' -- --no-nom --skip-cached --retries=3 --option accept-flake-config true --flake='${flakeRef}#${flakeAttr}'";
+      run = "nix run '${flakeRef}#nix-fast-build' -- --no-nom --skip-cached --retries=3 --impure --option accept-flake-config true --flake='${flakeRef}#${flakeAttr}'";
     };
   };
 
@@ -109,7 +115,7 @@ let
   # Platforms to run flake check/show on (derived from all hosts)
   checkPlatforms =
     let
-      allHosts = nixosHosts ++ homeHosts;
+      allHosts = nixosHosts ++ homeHosts ++ droidHosts;
       hostPlatforms = lib.unique (map (h: h.hostPlatform) allHosts);
     in
     map (p: {
@@ -172,11 +178,11 @@ in
             steps = setupSteps steps.checkout ++ [
               {
                 name = "nix flake check";
-                run = "nix flake check '${flakeRef}'";
+                run = "nix flake check --impure '${flakeRef}'";
               }
               {
                 name = "nix flake show";
-                run = "nix flake show '${flakeRef}'";
+                run = "nix flake show --impure '${flakeRef}'";
               }
             ];
           };
@@ -187,7 +193,7 @@ in
             environment = "ci";
             strategy = {
               fail-fast = false;
-              matrix.attrs = nixosHosts ++ homeHosts;
+              matrix.attrs = nixosHosts ++ homeHosts ++ droidHosts;
             };
             runs-on = "\${{ matrix.attrs.runsOn }}";
             timeout-minutes = 120;

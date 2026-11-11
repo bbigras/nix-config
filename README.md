@@ -26,34 +26,28 @@ Note that the license should include lovesegfault's copyright on many files. Not
 nix build .#hosts.desktop --impure
 ```
 
-## Deploy one host
+## Pixel 6 (nix-on-droid)
+
+The Pixel is a separate nix-on-droid configuration, not a NixOS host. Its
+Android app UID and GID are recorded in `hosts/pixel6/default.nix` so desktop
+and CI builds do not accidentally use the builder's IDs. After installing or
+reinstalling nix-on-droid, run `id` on the phone and update those values if
+necessary before activating.
+
+Build on an aarch64 machine (or a machine with an aarch64 builder):
 
 ```sh
-deploy -s .#pixel6 -- --impure
+nix build --impure --accept-flake-config .#nixOnDroidConfigurations.pixel6.activationPackage
 ```
 
-## nix-on-droid (first time)
-
-On the phone:
+The nix-on-droid upstream configuration currently requires impure evaluation
+and its Cachix cache for the prebuilt Android proot binary. CI builds the same
+activation package and publishes it to the configured
+Cachix cache. On the phone, configure that cache and activate the flake with:
 
 ```sh
-nix-shell -p openssh -p which
-
-# get user and group id and put it in hosts/pixel6/default.nix
-id
-
-ssh-keygen -q -N "" -t ed25519 -f ~/ssh_host_ed25519_key
-
-cat <<EOF > tmp-sshd
-HostKey ~/ssh_host_ed25519_key
-Port 8022
-EOF
-
-mkdir -p ~/.ssh
-cat <<EOF > ~/.ssh/authorized_keys
-**my key**
-EOF
-
-# start sshd server to be able to deploy from desktop with deploy-rs
-`which sshd` -dD -f ~/tmp-sshd
+nix-on-droid switch --flake github:bbigras/nix-config#pixel6
 ```
+
+`nh` is used for supported hosts; it does not provide a nix-on-droid switch
+command.

@@ -5,11 +5,13 @@
     extra-substituters = [
       "https://bbigras-nix-config.cachix.org?priority=1"
       "https://nix-community.cachix.org?priority=2"
+      "https://nix-on-droid.cachix.org?priority=3"
     ];
     extra-trusted-substituters = extra-substituters;
     extra-trusted-public-keys = [
       "bbigras-nix-config.cachix.org-1:aXL6Q9Oi0jyF79YAKRu17iVNk9HY0p23OZX7FA8ulhU="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "nix-on-droid.cachix.org-1:56snoMJTXmDRC1Ei24CmKoUqvHJ9XCp+nidK7qkMQrU="
     ];
   };
 
@@ -49,6 +51,11 @@
     nixos-unified.url = "github:srid/nixos-unified";
 
     # System modules
+    nix-on-droid = {
+      url = "github:nix-community/nix-on-droid";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

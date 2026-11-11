@@ -15,7 +15,8 @@
         self.nixosConfigurations or { }
       );
       homeDrvs = lib.mapAttrs (_: home: home.activationPackage) (self.homeConfigurations or { });
-      hostDrvs = nixosDrvs // homeDrvs;
+      droidDrvs = lib.mapAttrs (_: droid: droid.activationPackage) (self.nixOnDroidConfigurations or { });
+      hostDrvs = nixosDrvs // homeDrvs // droidDrvs;
 
       # Filter to hosts compatible with current system
       compatHostDrvs = lib.filterAttrs (
@@ -23,12 +24,15 @@
         let
           isNixos = (self.nixosConfigurations or { }) ? ${name};
           isHome = (self.homeConfigurations or { }) ? ${name};
+          isDroid = (self.nixOnDroidConfigurations or { }) ? ${name};
 
           hostSystem =
             if isNixos then
               self.nixosConfigurations.${name}.pkgs.stdenv.hostPlatform.system
             else if isHome then
               self.homeConfigurations.${name}.pkgs.stdenv.hostPlatform.system
+            else if isDroid then
+              self.nixOnDroidConfigurations.${name}.pkgs.stdenv.hostPlatform.system
             else
               null;
         in
