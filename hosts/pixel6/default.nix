@@ -7,6 +7,8 @@
     shell = "${pkgs.zsh}/bin/zsh";
   };
 
+  # Test an older Nix while investigating profile symlink resolution on Android.
+  nix.package = pkgs.nixVersions.nix_2_34;
   nix.extraOptions = ''
     experimental-features = nix-command flakes
   '';
