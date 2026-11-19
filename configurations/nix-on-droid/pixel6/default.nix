@@ -91,6 +91,7 @@ in
       inputs.catppuccin.homeModules.catppuccin
       nurNoPkgs.repos.rycee.hmModules.emacs-init
       self.homeModules.default
+      self.homeModules.emacs
     ];
   };
 
