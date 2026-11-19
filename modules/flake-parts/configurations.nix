@@ -21,7 +21,12 @@ in
     };
 
     nixOnDroidConfigurations.pixel6 = inputs.nix-on-droid.lib.nixOnDroidConfiguration {
-      pkgs = import inputs.nixpkgs { system = "aarch64-linux"; };
+      pkgs = import inputs.nixpkgs {
+        system = "aarch64-linux";
+        overlays = [ self.overlays.default ];
+        config.allowUnfree = true;
+      };
+      extraSpecialArgs.flake = { inherit self inputs; };
       modules = [ (self + "/configurations/nix-on-droid/pixel6/default.nix") ];
     };
 

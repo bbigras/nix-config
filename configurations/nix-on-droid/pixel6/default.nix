@@ -95,7 +95,7 @@ in
   };
 
   home-manager.useGlobalPkgs = true;
-  home-manager.config = { pkgs, ... }: {
+  home-manager.config = { pkgs, lib, ... }: {
     imports = [
       # ../../../modules/home/zsh.nix
       # ../../../modules/home/emacs
@@ -138,7 +138,7 @@ in
         enableDefaultConfig = false;
         settings."*" = {
           ControlMaster = "auto";
-          ControlPersist = "10m";
+          ControlPersist = lib.mkForce "10m";
           HashKnownHosts = true;
           AddKeysToAgent = "confirm";
         };
