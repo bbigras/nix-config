@@ -1,4 +1,12 @@
-{ pkgs, ... }:
+{ pkgs, flake, ... }:
+
+let
+  inherit (flake) inputs self;
+  nurNoPkgs = import inputs.nur {
+    pkgs = null;
+    nurpkgs = pkgs;
+  };
+in
 {
   # Android assigns these IDs to the app. Verify with `id` after reinstalling it.
   user = {
@@ -73,9 +81,25 @@
 
   time.timeZone = "America/Montreal";
   system.stateVersion = "20.09";
+
+  home-manager = {
+    # useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit flake; };
+    sharedModules = [
+      inputs.nix-index-database.homeModules.nix-index
+      inputs.catppuccin.homeModules.catppuccin
+      nurNoPkgs.repos.rycee.hmModules.emacs-init
+      self.homeModules.default
+    ];
+  };
+
   home-manager.useGlobalPkgs = true;
   home-manager.config = { pkgs, ... }: {
-    imports = [ ../../modules/home/zsh.nix ];
+    imports = [
+      # ../../modules/home/zsh.nix
+      # ../../modules/home/emacs
+    ];
     home.stateVersion = "20.09";
     home.language.base = "fr_CA.UTF-8";
     programs = {
