@@ -22,7 +22,7 @@ in
 
     nixOnDroidConfigurations.pixel6 = inputs.nix-on-droid.lib.nixOnDroidConfiguration {
       pkgs = import inputs.nixpkgs { system = "aarch64-linux"; };
-      modules = [ (self + "/hosts/pixel6/default.nix") ];
+      modules = [ (self + "/configurations/nix-on-droid/pixel6/default.nix") ];
     };
 
     homeConfigurations = {

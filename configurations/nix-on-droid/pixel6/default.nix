@@ -97,8 +97,8 @@ in
   home-manager.useGlobalPkgs = true;
   home-manager.config = { pkgs, ... }: {
     imports = [
-      # ../../modules/home/zsh.nix
-      # ../../modules/home/emacs
+      # ../../../modules/home/zsh.nix
+      # ../../../modules/home/emacs
     ];
     home.stateVersion = "20.09";
     home.language.base = "fr_CA.UTF-8";

@@ -29,7 +29,7 @@ nix build .#hosts.desktop --impure
 ## Pixel 6 (nix-on-droid)
 
 The Pixel is a separate nix-on-droid configuration, not a NixOS host. Its
-Android app UID and GID are recorded in `hosts/pixel6/default.nix` so desktop
+Android app UID and GID are recorded in `configurations/nix-on-droid/pixel6/default.nix` so desktop
 and CI builds do not accidentally use the builder's IDs. After installing or
 reinstalling nix-on-droid, run `id` on the phone and update those values if
 necessary before activating.
