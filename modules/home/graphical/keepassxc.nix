@@ -7,7 +7,10 @@
       General = {
         MinimizeAfterUnlock = true;
       };
-      FdoSecrets.Enabled = true;
+      FdoSecrets = {
+        Enabled = true;
+        ConfirmAccessItem = false;
+      };
       GUI = {
         AdvancedSettings = true;
         ApplicationTheme = "dark";
