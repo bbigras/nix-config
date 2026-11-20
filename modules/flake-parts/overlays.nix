@@ -23,8 +23,6 @@ in
               {
                 inherit (super) emacs;
               };
-          veilid = final.callPackage "${inputs.temp_overlay_veilid}/pkgs/by-name/ve/veilid/package.nix" { };
-          convco = final.callPackage "${inputs.temp_overlay_convco}/pkgs/by-name/co/convco/package.nix" { };
         })
         (_self: super: {
           emacs.pkgs = super.emacs.pkgs // {
