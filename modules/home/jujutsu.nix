@@ -18,6 +18,10 @@
       enable = true;
       enableJujutsuIntegration = true;
     };
+    oyui = {
+      enable = true;
+      enableJujutsuIntegration = true;
+    };
     jujutsu = {
       enable = true;
       settings = {
