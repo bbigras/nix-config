@@ -24,6 +24,7 @@ let
   '';
 in
 {
+  
   imports = with self.homeModules; [
     asciinema
     bash
@@ -495,6 +496,7 @@ in
 
   services.tailscale-systray.enable = true;
   services.kdeconnect.enable = true;
+  services.jj-mesh.enable = true;
 
   xdg.configFile."nixpkgs/config.nix".text = "{ allowUnfree = true; }";
 }

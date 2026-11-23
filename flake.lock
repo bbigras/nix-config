@@ -370,6 +370,27 @@
         "type": "github"
       }
     },
+    "jj-mesh": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1795883435,
+        "narHash": "sha256-YhQj+QiOb2VOrwTWxBfIZSBxM6VZvMVx2Nrqa6wz2m8=",
+        "owner": "baptiste0928",
+        "repo": "jj-mesh",
+        "rev": "99ddaaa6a770befcc4f3ae22b20f3adf7e3744d3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "baptiste0928",
+        "repo": "jj-mesh",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -379,7 +400,7 @@
         "pre-commit": [
           "git-hooks"
         ],
-        "rust-overlay": "rust-overlay"
+        "rust-overlay": "rust-overlay_2"
       },
       "locked": {
         "lastModified": 1794657966,
@@ -836,6 +857,7 @@
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
+        "jj-mesh": "jj-mesh",
         "lanzaboote": "lanzaboote",
         "majutsu": "majutsu",
         "minimal-emacs-d": "minimal-emacs-d",
@@ -857,6 +879,27 @@
       }
     },
     "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "jj-mesh",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795860178,
+        "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
           "lanzaboote",
