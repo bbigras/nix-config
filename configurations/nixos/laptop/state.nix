@@ -14,7 +14,6 @@ in
     # hideMounts = true;
     directories = [
       "/etc/NetworkManager/system-connections"
-      "/var/db/veilid-server"
       "/var/lib/bluetooth"
       "/var/lib/containers"
       "/var/lib/flatpak"

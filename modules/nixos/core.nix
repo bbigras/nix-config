@@ -15,7 +15,6 @@ in
     nix
     nixpkgs
     resolved
-    services-veilid
     tmux
   ];
 
