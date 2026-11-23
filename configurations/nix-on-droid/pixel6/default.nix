@@ -89,6 +89,7 @@ in
     sharedModules = [
       inputs.nix-index-database.homeModules.nix-index
       inputs.catppuccin.homeModules.catppuccin
+      inputs.jj-mesh.homeModules.jj-mesh
       nurNoPkgs.repos.rycee.hmModules.emacs-init
       self.homeModules.default
       self.homeModules.emacs
