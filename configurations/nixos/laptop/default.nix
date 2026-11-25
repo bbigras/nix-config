@@ -47,6 +47,8 @@ in
     self.homeModules.graphical-noctalia
   ];
 
+  home-manager.users.bbigras.services.emacs.enable = true;
+
   # SSH target for remote activation
 
   # Platform
