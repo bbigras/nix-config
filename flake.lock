@@ -398,11 +398,11 @@
     "minimal-emacs-d": {
       "flake": false,
       "locked": {
-        "lastModified": 1795725330,
-        "narHash": "sha256-ZUKlIcnSvFJFR4rNGha69ysGux3jUjVYJqL39eav+Ac=",
+        "lastModified": 1796012457,
+        "narHash": "sha256-C0j4YAmieNQv6VM3ewyrfjaO4dPQHWYHR6TxaTEZlMI=",
         "owner": "jamescherti",
         "repo": "minimal-emacs.d",
-        "rev": "5040af6df47c3b56cfdb7dcd4388ec841d8ede09",
+        "rev": "a9c1249140779d73f4f9878e18f961361aa525d9",
         "type": "github"
       },
       "original": {
@@ -619,11 +619,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795983074,
-        "narHash": "sha256-9h1FDxGAkWPNfMNSMaZVd33E9Aw9AXA5JeGR5X4GZGw=",
+        "lastModified": 1796015571,
+        "narHash": "sha256-6foJg9hSMzCkVFACfGyithSoGn7d0RvZ/lknZ4Lccrg=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "e200b7b177d0198ba328bda43da5581e62960836",
+        "rev": "f0bbbaf1f51965d44346e23c7b52c04d189eab1b",
         "type": "github"
       },
       "original": {
