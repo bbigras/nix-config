@@ -79,6 +79,7 @@ in
         ".pi"
 
         # App config / state
+".config/jj-mesh"
         ".config/autostart"
         ".config/chromium"
         ".config/dconf"
