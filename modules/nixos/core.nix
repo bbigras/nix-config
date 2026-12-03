@@ -51,7 +51,31 @@ in
     dbus.implementation = "broker";
     openssh = {
       enable = true;
-      settings.PermitRootLogin = lib.mkDefault "no";
+      hostKeys = [
+        {
+          type = "mldsa44-ed25519";
+          path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+        }
+        # Keep the existing keys for client compatibility and agenix.
+        {
+          type = "ed25519";
+          path = "/etc/ssh/ssh_host_ed25519_key";
+        }
+        {
+          type = "rsa";
+          bits = 4096;
+          path = "/etc/ssh/ssh_host_rsa_key";
+        }
+      ];
+      settings = {
+        # Only allow hybrid post-quantum key exchange.
+        KexAlgorithms = [
+          "mlkem768x25519-sha256"
+          "sntrup761x25519-sha512"
+          "sntrup761x25519-sha512@openssh.com"
+        ];
+        PermitRootLogin = lib.mkDefault "no";
+      };
     };
     smartd = {
       enable = true;
