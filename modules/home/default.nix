@@ -168,6 +168,8 @@ in
         ctx7
         smartmontools
         ansifilter
+        herdr-core
+        herdr-desktop
       ]
       ++ (with pkgs.hunspellDicts; [
         fr-moderne
