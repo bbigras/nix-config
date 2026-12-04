@@ -16,7 +16,7 @@
   inputs = {
     # Noctalia community plugins, pinned for both desktop and laptop.
     noctalia-community-plugins = {
-      url = "github:noctalia-dev/community-plugins/8eb3085f504542233faa93450153cf4e2d059185";
+      url = "github:noctalia-dev/community-plugins/5a70fda0cd182e692faa9f1897a585f2592d4bf0";
       flake = false;
     };
 
