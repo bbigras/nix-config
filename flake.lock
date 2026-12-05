@@ -592,17 +592,17 @@
     "noctalia-community-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1796392952,
-        "narHash": "sha256-KAm1xVe6O/+mk84RfrNSFdU82GnCBeBOhegiG4gFlmM=",
+        "lastModified": 1796436530,
+        "narHash": "sha256-DVmwaWXecrkwGdfDLpTPko/fnYC/xvYrOz4XRkcFVF4=",
         "owner": "noctalia-dev",
         "repo": "community-plugins",
-        "rev": "cf9da3aa62fbb9bbd02b00809fbdb791ec2ddf0f",
+        "rev": "875b56073155f2c858d394210228cffca855f744",
         "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
         "repo": "community-plugins",
-        "rev": "cf9da3aa62fbb9bbd02b00809fbdb791ec2ddf0f",
+        "rev": "875b56073155f2c858d394210228cffca855f744",
         "type": "github"
       }
     },
