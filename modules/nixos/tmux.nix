@@ -8,7 +8,7 @@
     newSession = true;
     extraConfig = ''
       set -wg automatic-rename on
-      set -g status-right '%a | %Y-%m-%d | %H:%M'
+      set -g status-right '%a | %Y-%m-%d'
     '';
   };
 }
