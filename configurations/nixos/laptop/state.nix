@@ -30,7 +30,6 @@ in
       "/var/lib/sbctl"
       "/root/.cache/nix"
       {
-        directory = "/var/lib/private/ncro";
         mode = "0700";
       }
       "/var/lib/systemd/backlight"

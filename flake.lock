@@ -448,26 +448,6 @@
         "type": "github"
       }
     },
-    "ncro": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796049726,
-        "narHash": "sha256-J7juFDBeOrdS3HHScHLAW/mkqHdGNOyFNZ7hsCq9yJQ=",
-        "owner": "feel-co",
-        "repo": "ncro",
-        "rev": "d70955e7cfea5e7362b611d40fa534dcd7860a39",
-        "type": "github"
-      },
-      "original": {
-        "owner": "feel-co",
-        "repo": "ncro",
-        "type": "github"
-      }
-    },
     "niks3": {
       "inputs": {
         "nixpkgs": [
@@ -861,7 +841,6 @@
         "lanzaboote": "lanzaboote",
         "majutsu": "majutsu",
         "minimal-emacs-d": "minimal-emacs-d",
-        "ncro": "ncro",
         "niks3": "niks3",
         "nix-fast-build": "nix-fast-build",
         "nix-index-database": "nix-index-database",
