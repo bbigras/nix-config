@@ -29,6 +29,7 @@ in
     plugins = with pkgs.tmuxPlugins; [
       extrakto # prefix+Tab: pick text/paths/URLs from scrollback
       fingers # prefix+F: copy visible text using hint labels
+      tmux-window-name # name windows by directory and foreground program
     ];
 
     extraConfig = ''

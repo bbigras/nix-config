@@ -19,7 +19,6 @@
       set -g set-clipboard on
       set -g focus-events on
       set -g renumber-windows on
-      set -wg automatic-rename on
       set -wg monitor-activity on
       set -g visual-activity off
 
