@@ -13,7 +13,6 @@ in
     # graphical-common
     graphical-firefox
     graphical-keepassxc
-    graphical-vicinae
     graphical-zed-editor
     graphical-mime
     graphical-mpv
