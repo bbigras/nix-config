@@ -382,6 +382,9 @@ in
     mcp = {
       enable = true;
     };
+    ov = {
+      enable = true;
+    };
     moor = {
       enable = true;
       enableJujutsuIntegration = true;
