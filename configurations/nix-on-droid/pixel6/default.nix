@@ -20,32 +20,34 @@ in
   nix.extraOptions = ''
     experimental-features = nix-command flakes
   '';
-  environment.packages = with pkgs; [
-    vim
-    diffutils
-    findutils
-    tzdata
-    hostname
-    man
-    gawk
-    gnugrep
-    gnupg
-    gnused
-    gnutar
-    bzip2
-    gzip
-    xz
-    zip
-    unzip
-    dnsutils
-    which
-  ];
-  environment.etcBackupExtension = ".bak";
-  environment.motd = null;
-  environment.etc."tmp-sshd".text = ''
-    HostKey /data/data/com.termux.nix/files/home/ssh_host_ed25519_key
-    Port 8022
-  '';
+  environment = {
+    packages = with pkgs; [
+      vim
+      diffutils
+      findutils
+      tzdata
+      hostname
+      man
+      gawk
+      gnugrep
+      gnupg
+      gnused
+      gnutar
+      bzip2
+      gzip
+      xz
+      zip
+      unzip
+      dnsutils
+      which
+    ];
+    etcBackupExtension = ".bak";
+    motd = null;
+    etc."tmp-sshd".text = ''
+      HostKey /data/data/com.termux.nix/files/home/ssh_host_ed25519_key
+      Port 8022
+    '';
+  };
 
   android-integration = {
     am.enable = true;
@@ -102,8 +104,44 @@ in
       # ../../../modules/home/zsh.nix
       # ../../../modules/home/emacs
     ];
-    home.stateVersion = "20.09";
-    home.language.base = "fr_CA.UTF-8";
+    home = {
+      stateVersion = "20.09";
+      language.base = "fr_CA.UTF-8";
+      packages = with pkgs; [
+        libqalculate
+        cachix
+        croc
+        sendme
+        dumbpipe
+        doggo
+        fd
+        hyperfine
+        just
+        mosh
+        pwgen
+        xh
+        openssh
+        prettyping
+        kubernetes-helm
+        k9s
+        kubie
+        kubectl
+        kubectx
+        kubelogin-oidc
+        git-annex
+        devpod
+        natscli
+        viddy
+        zrok
+        restic
+        incus.client
+        glasskube
+        talosctl
+        nix-output-monitor
+        attic-client
+        git-remote-gcrypt
+      ];
+    };
     programs = {
       atuin = {
         enable = true;
@@ -149,39 +187,5 @@ in
       tealdeer.enable = true;
       zoxide.enable = true;
     };
-    home.packages = with pkgs; [
-      libqalculate
-      cachix
-      croc
-      sendme
-      dumbpipe
-      doggo
-      fd
-      hyperfine
-      just
-      mosh
-      pwgen
-      xh
-      openssh
-      prettyping
-      kubernetes-helm
-      k9s
-      kubie
-      kubectl
-      kubectx
-      kubelogin-oidc
-      git-annex
-      devpod
-      natscli
-      viddy
-      zrok
-      restic
-      incus.client
-      glasskube
-      talosctl
-      nix-output-monitor
-      attic-client
-      git-remote-gcrypt
-    ];
   };
 }

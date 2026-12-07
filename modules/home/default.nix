@@ -495,9 +495,11 @@ in
 
   systemd.user.startServices = "sd-switch";
 
-  services.tailscale-systray.enable = true;
-  services.kdeconnect.enable = true;
-  services.jj-mesh.enable = true;
+  services = {
+    tailscale-systray.enable = true;
+    kdeconnect.enable = true;
+    jj-mesh.enable = true;
+  };
 
   xdg.configFile."nixpkgs/config.nix".text = "{ allowUnfree = true; }";
 }
