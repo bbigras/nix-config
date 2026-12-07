@@ -2,7 +2,6 @@
   pkgs,
   lib,
   config,
-  osConfig,
   flake,
   ...
 }:
@@ -36,7 +35,8 @@ in
 
   programs.emacs = {
     enable = true;
-    package = pkgs.emacs-nox;
+    package =
+      if config.wayland.windowManager.niri.enable or false then pkgs.emacs-git-pwayl else pkgs.emacs-nox;
 
     init = {
       enable = true;
@@ -2124,8 +2124,5 @@ in
         # };
       };
     };
-  }
-  // lib.optionalAttrs (osConfig.services.displayManager.sddm.wayland.enable or false) {
-    package = pkgs.emacs-git-pgtk;
   };
 }
