@@ -29,9 +29,6 @@ in
       "/var/lib/nixos"
       "/var/lib/sbctl"
       "/root/.cache/nix"
-      {
-        mode = "0700";
-      }
       "/var/lib/systemd/backlight"
       "/var/lib/systemd/coredump"
       "/var/lib/systemd/rfkill"
