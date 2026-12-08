@@ -1,6 +1,6 @@
 # Raspberry Pi 5 (`rpi5`)
 
-Raspberry Pi firmware loads Linux directly from the microSD, without U-Boot or UEFI. The existing FAT partition (UUID `2175-794E`) mounts at `/boot`; Disko only owns the Kingston NVMe, with persistent Btrfs subvolumes for `/`, `/nix`, and `/home`. The EEPROM boot order is unchanged. SSH is key-only for `bbigras`, who has passwordless `sudo`.
+Raspberry Pi firmware loads Linux directly from the microSD, without U-Boot or UEFI. The existing FAT partition (UUID `2175-794E`) mounts at `/boot`; Disko only owns the Kingston NVMe, with persistent Btrfs subvolumes for `/`, `/nix`, and `/home`. The EEPROM boot order is unchanged. `bbigras` uses the desktop password at the local console, via the Agenix hash rekeyed for this Pi. SSH stays key-only, and `sudo` is passwordless.
 
 ## Build without changing the running Pi
 

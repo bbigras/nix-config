@@ -12,8 +12,10 @@ let
 in
 {
   imports = [
+    flake.inputs.agenix.nixosModules.default
     flake.inputs.disko.nixosModules.default
     flake.inputs.nixos-hardware.nixosModules.raspberry-pi-5
+    flake.self.nixosModules.agenix-rekey
     (loader + "/modules/configtxt-config.nix")
     (loader + "/modules/system/boot/loader/raspberrypi")
     ./disko.nix
@@ -86,13 +88,17 @@ in
     };
   };
 
+  age.rekey.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBd5Ogtn4B9nsXZH+hXvQdz8u2gu6F4CCmQRJVokr7Ie";
+  age.secrets.bbigrasPassword.rekeyFile = ../../../secrets/bbigras-password.age;
+
   users.mutableUsers = false;
   users.users.bbigras = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
+    hashedPasswordFile = config.age.secrets.bbigrasPassword.path;
     openssh.authorizedKeys.keys = import ../../../users/bbigras/ssh-keys.nix;
   };
 
-  # The admin account is SSH-key-only and has no password for sudo.
+  # Keep passwordless sudo for remote administration.
   security.sudo.wheelNeedsPassword = false;
 }
