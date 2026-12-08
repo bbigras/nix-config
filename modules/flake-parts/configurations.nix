@@ -17,6 +17,7 @@ in
     nixosConfigurations = {
       desktop = mkNixos (self + "/configurations/nixos/desktop");
       laptop = mkNixos (self + "/configurations/nixos/laptop");
+      rpi5 = mkNixos (self + "/configurations/nixos/rpi5");
       work = mkNixos (self + "/configurations/nixos/work");
     };
 

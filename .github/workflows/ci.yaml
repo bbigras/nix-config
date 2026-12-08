@@ -44,6 +44,10 @@ jobs:
           hostPlatform: x86_64-linux
           name: laptop
           runsOn: ubuntu-24.04
+        - attr: nixosConfigurations.rpi5.config.system.build.toplevel
+          hostPlatform: aarch64-linux
+          name: rpi5
+          runsOn: ubuntu-22.04-arm
         - attr: nixosConfigurations.work.config.system.build.toplevel
           hostPlatform: x86_64-linux
           name: work
