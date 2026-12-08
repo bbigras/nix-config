@@ -26,6 +26,9 @@
     uboot.enable = true;
   };
 
+  # The Pi kernel lacks tpm-crb, and the NVMe root doesn't use TPM unlocking.
+  boot.initrd.systemd.tpm2.enable = false;
+
   boot.loader = {
     timeout = 5;
     generic-extlinux-compatible.configurationLimit = 5;
