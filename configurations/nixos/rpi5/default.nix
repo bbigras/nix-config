@@ -1,8 +1,21 @@
-{ flake, ... }:
+{
+  config,
+  flake,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  loader = flake.inputs.raspberry-pi-bootloader;
+  bootUUID = "2175-794E";
+  bootPath = config.boot.loader.raspberry-pi.firmwarePath;
+in
 {
   imports = [
     flake.inputs.disko.nixosModules.default
     flake.inputs.nixos-hardware.nixosModules.raspberry-pi-5
+    (loader + "/modules/configtxt-config.nix")
+    (loader + "/modules/system/boot/loader/raspberrypi")
     ./disko.nix
   ];
 
@@ -13,26 +26,50 @@
   ];
   system.stateVersion = "26.05";
 
-  # Keep both the Pi firmware and the extlinux generations on the boot card.
   fileSystems."/boot" = {
-    device = "/dev/disk/by-label/RPI5_BOOT";
+    device = "/dev/disk/by-uuid/${bootUUID}";
     fsType = "vfat";
     options = [ "umask=0077" ];
   };
 
-  hardware.raspberry-pi.firmware = {
-    enable = true;
-    path = "/boot";
-    uboot.enable = true;
+  hardware.raspberry-pi.configtxt.settings.all.arm_64bit = true;
+
+  boot = {
+    # The Pi kernel lacks tpm-crb, and the NVMe root doesn't use TPM unlocking.
+    initrd.systemd.tpm2.enable = false;
+    kernelParams = [ "console=tty0" ];
+    loader = {
+      generic-extlinux-compatible.enable = false;
+      raspberry-pi = {
+        enable = true;
+        variant = "5";
+        bootloader = "kernel";
+        firmwarePath = "/boot";
+        # Keep the diagnostic rpi5test/ directory and the old extlinux files out of GC's scope.
+        nixosGenerationsDir = "rpi5-gen";
+        configurationLimit = 4;
+        # The working diagnostic boot uses vendor DTBs and overlays.
+        useGenerationDeviceTree = false;
+        configTxtPackage = pkgs.concatText "rpi5-config.txt" [
+          config.hardware.raspberry-pi.configtxt.file
+          (pkgs.writeText "rpi5-direct-boot.conf" config.hardware.raspberry-pi.config-generated)
+        ];
+      };
+    };
   };
 
-  # The Pi kernel lacks tpm-crb, and the NVMe root doesn't use TPM unlocking.
-  boot.initrd.systemd.tpm2.enable = false;
-
-  boot.loader = {
-    timeout = 5;
-    generic-extlinux-compatible.configurationLimit = 5;
-  };
+  # Don't let the bootloader write into an unmounted /boot or another card.
+  system.build.installBootLoader = lib.mkForce (
+    toString (
+      pkgs.writeShellScript "install-rpi5-boot" ''
+        if ! ${lib.getExe' pkgs.util-linux "findmnt"} --noheadings --mountpoint ${bootPath} --source UUID=${bootUUID} --types vfat > /dev/null; then
+          echo "Expected the Raspberry Pi FAT partition (UUID=${bootUUID}) at ${bootPath}" >&2
+          exit 1
+        fi
+        exec ${config.boot.loader.raspberry-pi.firmwarePopulateCmd} -f ${bootPath} -c "$@"
+      ''
+    )
+  );
 
   networking = {
     hostName = "rpi5";

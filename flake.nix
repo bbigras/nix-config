@@ -120,6 +120,11 @@
     # Hardware support
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
+    # Use only the direct bootloader modules; keep the existing Pi kernel and firmware.
+    raspberry-pi-bootloader = {
+      url = "github:nvmd/nixos-raspberrypi/main";
+      flake = false;
+    };
     nixos-facter-modules.url = "github:nix-community/nixos-facter-modules";
 
     # Development tools
