@@ -169,8 +169,6 @@ in
         ctx7
         smartmontools
         ansifilter
-        herdr-core
-        herdr-desktop
       ]
       ++ (with pkgs.hunspellDicts; [
         fr-moderne
@@ -270,6 +268,9 @@ in
       settings = {
         check-for-app-update = false;
       };
+    };
+    herdr = {
+      desktop.enable = true;
     };
     jq.enable = true;
     k9s = {
@@ -409,7 +410,7 @@ in
         defaultModel = "gpt-6.2-sol";
         defaultThinkingLevel = "medium";
         packages = [
-          "npm:@mjakl/pi-subagent"
+          "npm:pi-hc-subagents"
           "npm:@sting8k/pi-vcc"
           "npm:pi-direnv"
           # "npm:pi-rtk-optimizer"
