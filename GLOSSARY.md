@@ -2,6 +2,12 @@
 
 ## Language
 
+**Login greeter**:
+The sign-in screen that authenticates a user and lets them select a desktop session.
+
+**Desktop shell**:
+The panel, launcher, and other desktop controls available inside the user's session after sign-in.
+
 **Tmux system fallback**:
 The basic tmux experience for NixOS users who don't have the personal profile.
 

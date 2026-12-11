@@ -16,6 +16,7 @@ in
     self.nixosModules.graphical
     self.nixosModules.graphical-steam
     self.nixosModules.graphical-fonts
+    self.nixosModules.graphical-noctalia-greeter
     self.nixosModules.graphical-trusted
     self.nixosModules.niks3-auto-upload
     self.nixosModules.pam-limits
@@ -120,20 +121,6 @@ in
       enable = true;
       extraRemotes = [ "lvfs-testing" ];
       # uefiCapsuleSettings.DisableCapsuleUpdateOnDisk = true;
-    };
-    displayManager = {
-      sessionPackages = [ pkgs.niri ];
-      sddm = {
-        enable = true;
-        settings.Theme = {
-          CursorTheme = "catppuccin-mocha-blue-cursors";
-          CursorSize = 24;
-        };
-        wayland = {
-          enable = true;
-          compositor = "kwin";
-        };
-      };
     };
     thermald.enable = true;
     tlp.enable = false;

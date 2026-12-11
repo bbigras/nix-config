@@ -45,7 +45,6 @@ in
       "/etc/ssh/ssh_host_rsa_key"
       "/etc/ssh/ssh_host_rsa_key.pub"
       "/var/lib/logrotate.status"
-      "/var/lib/sddm/state.conf"
       "/var/lib/systemd/credential.secret"
       "/var/lib/systemd/random-seed"
       "/var/lib/systemd/tpm2-srk-public-key.pem"
