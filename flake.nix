@@ -154,7 +154,7 @@
     };
 
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/v1.0.0";
+      url = "github:NousResearch/hermes-agent/v1.0.2";
       inputs = {
         flake-parts.follows = "flake-parts";
         home-manager.follows = "home-manager";
