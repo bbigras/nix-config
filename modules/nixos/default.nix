@@ -1,6 +1,12 @@
 # NixOS modules aggregator
 # This is the main entry point for NixOS configurations
-{ flake, pkgs, ... }:
+{
+  config,
+  flake,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (flake) inputs self;
   nurNoPkgs = import inputs.nur {
@@ -60,6 +66,9 @@ in
       inputs.jj-mesh.homeModules.jj-mesh
       nurNoPkgs.repos.rycee.hmModules.emacs-init
       self.homeModules.default
+      {
+        home.packages = lib.mkIf (config.boot.supportedFilesystems.btrfs or false) [ pkgs.btdu ];
+      }
     ];
   };
 }
