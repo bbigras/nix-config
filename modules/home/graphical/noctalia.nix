@@ -1,4 +1,9 @@
-{ flake, lib, config, ... }:
+{
+  flake,
+  lib,
+  config,
+  ...
+}:
 {
   programs.noctalia = {
     enable = true;
@@ -17,7 +22,13 @@
       };
 
       bar.widgets = {
-        start = [ "launcher" "wallpaper" "workspaces" "spacer_2" "preview" ];
+        start = [
+          "launcher"
+          "wallpaper"
+          "workspaces"
+          "spacer_2"
+          "preview"
+        ];
         center = [
           "summary"
           "network_tx"
@@ -157,7 +168,7 @@
 
     };
     # The pinned Home Manager KDL generator does not render root-level
-    # `_children`, so emit the second repeated top-level node directly.
+    # `_children`, so emit the additional window rules directly.
     extraConfig = ''
       window-rule {
         match app-id="dev.noctalia.Noctalia"
@@ -167,6 +178,18 @@
         }
         default-window-height {
           fixed 920
+        }
+      }
+
+      window-rule {
+        // The splash opens as "Dbeaver" and then changes its title to "DBeaver ".
+        match app-id="(?i)^java$" title=r"(?i)^dbeaver\s*$"
+        open-floating true
+        default-column-width {
+          fixed 600
+        }
+        default-window-height {
+          fixed 300
         }
       }
     '';
