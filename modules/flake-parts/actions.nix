@@ -53,7 +53,7 @@ let
     checkout = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"; # v7.0.1
     hestia = "Mic92/hestia@dfed9ced335d28978ba74e513939a10db1f71025"; # v3.1.0
     nothing-but-nix = "wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2"; # v12
-    install-nix-action = "cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877"; # v32.1.0
+    install-nix-action = "cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c"; # v32.1.1
   };
 
   # Reusable step definitions
