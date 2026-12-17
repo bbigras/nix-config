@@ -13,7 +13,8 @@
 
   services.syncthing = {
     enable = true;
-    tray.enable = true;
+    # Re-enable once nixpkgs fixes the qtutilities patch hash mismatch.
+    tray.enable = false;
   };
   systemd.user.services = {
     syncthing = {
