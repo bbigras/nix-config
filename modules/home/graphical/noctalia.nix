@@ -2,9 +2,12 @@
   flake,
   lib,
   config,
+  pkgs,
   ...
 }:
 {
+  home.packages = [ pkgs.luciole ];
+
   programs.noctalia = {
     enable = true;
     settings = {
@@ -116,8 +119,8 @@
         };
 
         "Mod+E" = {
-          _props.hotkey-overlay-title = "Open File Manager: Thunar";
-          spawn-sh = "thunar";
+          _props.hotkey-overlay-title = "Open File Manager: Luciole";
+          spawn-sh = "${lib.getExe pkgs.luciole}";
         };
 
         # Core Noctalia binds
