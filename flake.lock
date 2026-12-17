@@ -211,11 +211,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1797485943,
-        "narHash": "sha256-K6jjS3iW5mQvwRgTpnJEBaMXCqZaXX11etV1QOj7Ar8=",
+        "lastModified": 1797519347,
+        "narHash": "sha256-5asCkH2JAdZZ6KuST6GfGEbjPKo9uwjUBOp7TLLwAUs=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "e4389dfb9648c41080e519c3cc49a7d0cc928497",
+        "rev": "43e66482b80239fbd1f5324fcd69ad3459a8de92",
         "type": "github"
       },
       "original": {
@@ -726,11 +726,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797333387,
-        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
-        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -802,11 +802,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797488756,
-        "narHash": "sha256-48t0Mox39+ookr0HUJYd/l3rn2Jb2rJGnbAWXmyoFx4=",
+        "lastModified": 1797521312,
+        "narHash": "sha256-2iO4cXIfTaFACZfRWFzOGJuEMDmLA4fQqRn8yNv7K04=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "6c87e8d2d738e1aec8e4907114c2908170017bbb",
+        "rev": "d98dd28b8dbd5fe8c2fce95c7ef48ab61c0bc014",
         "type": "github"
       },
       "original": {
@@ -1090,11 +1090,11 @@
     "wizard_el": {
       "flake": false,
       "locked": {
-        "lastModified": 1794323418,
-        "narHash": "sha256-jiAw6LSOarQQ3I63jnH6w+76PPlC/Mb/PHnT2LyhEHY=",
+        "lastModified": 1796756620,
+        "narHash": "sha256-LrB7I3ys0uHelF0eyk9wZTV/UF9IpeeMJB6yDCmKypg=",
         "owner": "jamescherti",
         "repo": "wizard.el",
-        "rev": "6bcc95525988e1775223091deb31ecec705407de",
+        "rev": "8d2aed49bf55a16346ed98bfe3d7a35ac1c83ae9",
         "type": "github"
       },
       "original": {
