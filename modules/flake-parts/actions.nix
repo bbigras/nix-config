@@ -51,7 +51,7 @@ let
     automerge = "peter-evans/enable-pull-request-automerge@a660677d5469627102a1c1e11409dd063606628d"; # v3.0.0
     cachix = "cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d"; # v18
     checkout = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"; # v7.0.1
-    hestia = "Mic92/hestia@dfed9ced335d28978ba74e513939a10db1f71025"; # v3.1.0
+    hestia = "Mic92/hestia@3810628b712e04690a9b526954d6036ed3240410"; # v3.2.0
     nothing-but-nix = "wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2"; # v12
     install-nix-action = "cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c"; # v32.1.1
   };
