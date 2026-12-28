@@ -77,7 +77,6 @@ in
         mosh
         nix-closure-size
         nix-output-monitor
-        pwgen-secure
         rsync
         truecolor-check
         viddy
