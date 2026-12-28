@@ -25,7 +25,7 @@
     # Core infrastructure
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     # Temporary overlay inputs are excluded from Renovate updates.
-    nixpkgs_television.url = "github:nixos/nixpkgs?rev=269d1c39de16af0603baae3c5d415ec93883a1c3";
+    nixpkgs_television.url = "github:nixos/nixpkgs?rev=2a4d8914b2ee1efc36327617e86401705ccd8166";
     niks3 = {
       url = "github:Mic92/niks3";
       inputs = {
