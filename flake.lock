@@ -737,6 +737,22 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs_television": {
+      "locked": {
+        "lastModified": 1798284616,
+        "narHash": "sha256-5Y1oZL3ePXJSA+gEpmSSZozWgdHMRiREJ1pmGWwKpt8=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "269d1c39de16af0603baae3c5d415ec93883a1c3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "269d1c39de16af0603baae3c5d415ec93883a1c3",
+        "type": "github"
+      }
+    },
     "nmd": {
       "inputs": {
         "nixpkgs": [
@@ -912,6 +928,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-unified": "nixos-unified",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs_television": "nixpkgs_television",
         "noctalia-community-plugins": "noctalia-community-plugins",
         "nur": "nur",
         "raspberry-pi-bootloader": "raspberry-pi-bootloader",

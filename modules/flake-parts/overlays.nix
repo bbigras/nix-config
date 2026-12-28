@@ -23,6 +23,8 @@ in
               {
                 inherit (super) emacs;
               };
+          television =
+            final.callPackage "${inputs.nixpkgs_television}/pkgs/by-name/te/television/package.nix" {};
         })
         (_self: super: {
           emacs.pkgs = super.emacs.pkgs // {
