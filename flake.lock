@@ -739,17 +739,17 @@
     },
     "nixpkgs_television": {
       "locked": {
-        "lastModified": 1798675709,
-        "narHash": "sha256-pZhQi+wANmd1581ePRtNR6VcMjkRR1c+kpuU4efRG4Q=",
+        "lastModified": 1798696719,
+        "narHash": "sha256-45fjYS3vKZWQF+Q4NducmKaEJ/oLVyPfi88WQi3nMb4=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "dd0c8fb9c49b256e464f3ee01c4df433103cf89b",
+        "rev": "e61c8c574e1615115e0cbe799afceb9fec7f468b",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "dd0c8fb9c49b256e464f3ee01c4df433103cf89b",
+        "rev": "e61c8c574e1615115e0cbe799afceb9fec7f468b",
         "type": "github"
       }
     },
